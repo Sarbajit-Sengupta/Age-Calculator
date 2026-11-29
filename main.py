@@ -45,7 +45,7 @@ def calculateAge():
         birth = date(int(yearField.get()), int(monthField.get()), int(dayField.get()))
         given = date(int(givenYearField.get()), int(givenMonthField.get()), int(givenDayField.get()))
         years, months, days = calendar_age(birth, given)
-    except ValueError as exc:
+    except (ValueError, OverflowError) as exc:
         for field in (rsltYearField, rsltMonthField, rsltDayField):
             field.delete(0, END)
         messagebox.showerror("Input Error", str(exc))
